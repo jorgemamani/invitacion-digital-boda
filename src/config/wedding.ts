@@ -4,15 +4,16 @@
  */
 export const wedding = {
   couple: {
-    bride: 'María',
-    groom: 'Leandro',
-    displayName: 'Maria & Leandro',
+    bride: 'Eliana',
+    groom: 'Daniel',
+    displayName: 'Eli & Dany',
   },
 
   /** Fecha del evento (ISO). Se usa para el countdown. */
-  date: '2027-12-18T21:00:00-03:00',
-  dateLabel: '18 DE DICIEMBRE 2027',
-  rsvpDeadline: '18 DE NOVIEMBRE 2027',
+  date: '2027-01-09T11:00:00-03:00',
+  dateLabel: '9 DE ENERO 2027',
+  /** Cambiá esta fecha si tienen un límite concreto de confirmación */
+  rsvpDeadline: '20 DE DICIEMBRE 2026',
 
   welcome: {
     headline: 'Todo empieza con un sí.',
@@ -29,34 +30,43 @@ export const wedding = {
 
   itinerary: [
     {
-      id: 'ceremony',
-      title: 'CEREMONIA',
-      time: '21:00 HS',
-      icon: 'rings' as const,
-      address: 'Iglesia Nuestra Señora, Av. Ejemplo 123',
-      mapsUrl: 'https://maps.google.com/?q=-34.6037,-58.3816',
+      id: 'misa',
+      title: 'MISA',
+      time: '11:00 HS',
+      icon: 'church' as const,
+      address: 'Iglesia San Alfonso, Leguizamón 812',
+      mapsUrl:
+        'https://www.google.com/maps/search/?api=1&query=Iglesia+San+Alfonso+Leguizamon+812',
     },
     {
-      id: 'celebration',
-      title: 'CELEBRACIÓN',
-      time: '22:00 HS',
+      id: 'civil',
+      title: 'CIVIL',
+      time: '13:20 HS',
+      icon: 'rings' as const,
+      address: 'Salón Pantoja — Ruta 51, km 7.75 (a 400 m de la ruta)',
+      mapsUrl: 'https://maps.google.com/?q=-24.872572,-65.542953',
+    },
+    {
+      id: 'fiesta',
+      title: 'FIESTA',
+      time: 'DESPUÉS DEL CIVIL',
       icon: 'party' as const,
-      address: 'Salón Las Palmas, Calle Falsa 456',
-      mapsUrl: 'https://maps.google.com/?q=-34.6158,-58.4333',
+      address: 'Salón Pantoja — Ruta 51, km 7.75 (a 400 m de la ruta)',
+      mapsUrl: 'https://maps.google.com/?q=-24.872572,-65.542953',
     },
   ],
 
   dressCode: {
-    title: 'FORMAL ELEGANTE',
-    note: '¡ANÍMATE AL COLOR!',
-    hint: 'Reservá el blanco para la novia',
+    title: 'CASUAL ELEGANTE',
+    note: 'EN LO POSIBLE EVITAR EL TRAJE AZUL',
+    hint: 'Y el blanco, reservado para la novia',
   },
 
   gifts: {
     message:
       'Nuestro mejor regalo es que estés con nosotros en este día tan especial, pero si deseás hacernos un obsequio, aquí está nuestra cuenta.',
-    alias: 'MARIA.LEANDRO.BODA',
-    cbu: '0000003100010000000001',
+    alias: 'esaracho.nx',
+    cbu: '',
     bank: 'Mercado Pago',
   },
 

@@ -64,24 +64,26 @@ export function Gifts() {
             </div>
           </div>
 
-          <div className="rounded-xl bg-[#f7f4f6] p-4">
-            <p className="font-sans text-[10px] tracking-[0.2em] text-muted uppercase">
-              CBU
-            </p>
-            <div className="mt-1 flex items-center justify-between gap-3">
-              <p className="font-sans text-sm font-medium break-all text-accent">
-                {wedding.gifts.cbu}
+          {wedding.gifts.cbu && (
+            <div className="rounded-xl bg-[#f7f4f6] p-4">
+              <p className="font-sans text-[10px] tracking-[0.2em] text-muted uppercase">
+                CBU
               </p>
-              <button
-                type="button"
-                onClick={() => copy(wedding.gifts.cbu, 'cbu')}
-                className="rounded-full bg-white p-2 text-accent shadow-sm"
-                aria-label="Copiar CBU"
-              >
-                {copied === 'cbu' ? <Check size={16} /> : <Copy size={16} />}
-              </button>
+              <div className="mt-1 flex items-center justify-between gap-3">
+                <p className="font-sans text-sm font-medium break-all text-accent">
+                  {wedding.gifts.cbu}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => copy(wedding.gifts.cbu, 'cbu')}
+                  className="rounded-full bg-white p-2 text-accent shadow-sm"
+                  aria-label="Copiar CBU"
+                >
+                  {copied === 'cbu' ? <Check size={16} /> : <Copy size={16} />}
+                </button>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </Modal>
     </section>

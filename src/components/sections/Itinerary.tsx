@@ -4,6 +4,18 @@ import { useState } from 'react'
 import { wedding } from '../../config/wedding'
 import { Modal } from '../Modal'
 
+function ChurchIcon() {
+  return (
+    <svg viewBox="0 0 64 64" className="mx-auto h-14 w-14 text-accent" fill="none" stroke="currentColor" strokeWidth="1.4">
+      <path d="M32 6v10M28 10h8" />
+      <path d="M18 28h28v28H18z" />
+      <path d="M12 56h40" />
+      <path d="M26 28V18l6-6 6 6v10" />
+      <path d="M28 56v-12h8v12" />
+    </svg>
+  )
+}
+
 function CeremonyIcon() {
   return (
     <svg viewBox="0 0 64 64" className="mx-auto h-14 w-14 text-accent" fill="none" stroke="currentColor" strokeWidth="1.4">
@@ -29,6 +41,12 @@ function PartyIcon() {
   )
 }
 
+function ItemIcon({ icon }: { icon: 'church' | 'rings' | 'party' }) {
+  if (icon === 'church') return <ChurchIcon />
+  if (icon === 'rings') return <CeremonyIcon />
+  return <PartyIcon />
+}
+
 export function Itinerary() {
   const [mapsItem, setMapsItem] = useState<(typeof wedding.itinerary)[number] | null>(null)
 
@@ -48,7 +66,7 @@ export function Itinerary() {
           {wedding.itinerary.map((item, i) => (
             <div key={item.id}>
               {i > 0 && <div className="mb-8 h-px bg-black/10" />}
-              {item.icon === 'rings' ? <CeremonyIcon /> : <PartyIcon />}
+              <ItemIcon icon={item.icon} />
               <h3 className="mt-4 font-sans text-base tracking-[0.28em] text-muted uppercase">
                 {item.title}
               </h3>
