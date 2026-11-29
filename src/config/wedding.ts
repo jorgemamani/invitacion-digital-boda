@@ -103,21 +103,22 @@ export const wedding = {
   /**
    * Imágenes en /public/images/
    * Reemplazá image1.jpg, image2.jpg, etc. por las fotos reales.
+   * BASE_URL asegura que funcionen en GitHub Pages (/invitacion-digital-boda/).
    */
   images: {
-    hero: '/images/image1.svg',
+    hero: `${import.meta.env.BASE_URL}images/image1.jpg`,
     gallery: [
-      '/images/image2.svg',
-      '/images/image3.svg',
-      '/images/image4.svg',
-      '/images/image5.svg',
-      '/images/image6.svg',
+      `${import.meta.env.BASE_URL}images/image2.jpg`,
+      `${import.meta.env.BASE_URL}images/image3.jpg`,
+      `${import.meta.env.BASE_URL}images/image4.jpg`,
+      `${import.meta.env.BASE_URL}images/image5.jpg`,
+      `${import.meta.env.BASE_URL}images/image6.jpg`,
     ],
-    closing: '/images/image7.svg',
+    closing: `${import.meta.env.BASE_URL}images/image7.jpg`,
   },
 
   /** Música de fondo en /public/audio/ (reemplazá por tu .mp3) */
-  audio: '/audio/song.wav',
+  audio: `${import.meta.env.BASE_URL}audio/song.wav`,
 
   theme: {
     accent: '#A58DA0',
