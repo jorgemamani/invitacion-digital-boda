@@ -20,7 +20,7 @@ export function Hero({ guestTitle }: HeroProps) {
     <section className="hero-screen relative">
       <div className="absolute inset-0">
         <Carousel
-          images={[wedding.images.hero, ...wedding.images.gallery.slice(0, 2)]}
+          images={wedding.images.carousel1}
           className="h-full w-full"
           overlay
         />

@@ -7,7 +7,7 @@ export function DressCode() {
   return (
     <section className="bg-white">
       <Carousel
-        images={wedding.images.gallery.slice(0, 3)}
+        images={wedding.images.carousel2}
         className="h-[42vh] min-h-[260px] w-full"
       />
       <motion.div

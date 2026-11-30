@@ -107,10 +107,14 @@ export const wedding = {
    * BASE_URL asegura que funcionen en GitHub Pages (/invitacion-digital-boda/).
    */
   images: {
-    hero: `${import.meta.env.BASE_URL}images/image1.jpg`,
-    gallery: [
+    /** Carrusel 1 (hero): image1 → image3 */
+    carousel1: [
+      `${import.meta.env.BASE_URL}images/image1.jpg`,
       `${import.meta.env.BASE_URL}images/image2.jpg`,
       `${import.meta.env.BASE_URL}images/image3.jpg`,
+    ],
+    /** Carrusel 2 (dress code): image4 → image6 */
+    carousel2: [
       `${import.meta.env.BASE_URL}images/image4.jpg`,
       `${import.meta.env.BASE_URL}images/image5.jpg`,
       `${import.meta.env.BASE_URL}images/image6.jpg`,
