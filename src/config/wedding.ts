@@ -13,7 +13,7 @@ export const wedding = {
   date: '2027-01-09T11:00:00-03:00',
   dateLabel: '9 DE ENERO 2027',
   /** Cambiá esta fecha si tienen un límite concreto de confirmación */
-  rsvpDeadline: '20 DE DICIEMBRE 2026',
+  rsvpDeadline: '10 DE DICIEMBRE 2026',
 
   welcome: {
     headline: 'Todo empieza con un sí.',
@@ -71,8 +71,8 @@ export const wedding = {
   },
 
   playlist: {
-    enabled: true,
-    /** Pegá el link de tu Google Form / Spotify collaborative playlist */
+    enabled: false,
+    /** Pegá el link de tu Google Form / Spotify / YouTube Music */
     formUrl: 'https://forms.gle/ejemplo',
   },
 

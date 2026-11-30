@@ -12,6 +12,9 @@ type GuestForm = {
   apellido: string
   asiste: 'si' | 'no' | ''
   dieta: string
+  trago: string
+  cancion: string
+  wpp: string
   mensaje: string
 }
 
@@ -20,6 +23,9 @@ const emptyGuest = (): GuestForm => ({
   apellido: '',
   asiste: '',
   dieta: wedding.rsvp.dietaryOptions[0],
+  trago: '',
+  cancion: '',
+  wpp: '',
   mensaje: '',
 })
 
@@ -60,6 +66,9 @@ export function Rsvp({ guestTitle, maxPersonas }: RsvpProps) {
           `Invitado ${i + 1}: ${g.nombre} ${g.apellido}`,
           `Asiste: ${g.asiste === 'si' ? 'Sí' : g.asiste === 'no' ? 'No' : '-'}`,
           `Dieta: ${g.dieta}`,
+          g.trago ? `Trago preferido: ${g.trago}` : null,
+          g.cancion ? `Canción que no puede faltar: ${g.cancion}` : null,
+          g.wpp ? `WhatsApp: ${g.wpp}` : null,
           g.mensaje ? `Mensaje: ${g.mensaje}` : null,
         ]
           .filter(Boolean)
@@ -180,6 +189,37 @@ export function Rsvp({ guestTitle, maxPersonas }: RsvpProps) {
                       </option>
                     ))}
                   </select>
+                </label>
+
+                <label className="block font-sans text-[11px] tracking-[0.14em] uppercase">
+                  ¿Cuál es tu trago preferido?
+                  <input
+                    value={g.trago}
+                    onChange={(e) => updateGuest(i, { trago: e.target.value })}
+                    placeholder="Ej. Fernet, vino, gaseosa..."
+                    className="mt-1 w-full border-0 border-b border-white/50 bg-transparent py-2 outline-none placeholder:text-white/40"
+                  />
+                </label>
+
+                <label className="block font-sans text-[11px] tracking-[0.14em] uppercase">
+                  La canción que no puede faltar
+                  <input
+                    value={g.cancion}
+                    onChange={(e) => updateGuest(i, { cancion: e.target.value })}
+                    placeholder="Canción y artista"
+                    className="mt-1 w-full border-0 border-b border-white/50 bg-transparent py-2 outline-none placeholder:text-white/40"
+                  />
+                </label>
+
+                <label className="block font-sans text-[11px] tracking-[0.14em] uppercase">
+                  WhatsApp de contacto
+                  <input
+                    type="tel"
+                    value={g.wpp}
+                    onChange={(e) => updateGuest(i, { wpp: e.target.value })}
+                    placeholder="Ej. 387 123 4567"
+                    className="mt-1 w-full border-0 border-b border-white/50 bg-transparent py-2 outline-none placeholder:text-white/40"
+                  />
                 </label>
 
                 <label className="block font-sans text-[11px] tracking-[0.14em] uppercase">
