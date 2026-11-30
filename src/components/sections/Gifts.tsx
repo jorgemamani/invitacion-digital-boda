@@ -45,6 +45,17 @@ export function Gifts() {
             {wedding.gifts.bank}
           </p>
 
+          {wedding.gifts.holder && (
+            <div className="rounded-xl bg-[#f7f4f6] p-4">
+              <p className="font-sans text-[10px] tracking-[0.2em] text-muted uppercase">
+                Titular
+              </p>
+              <p className="mt-1 font-sans text-sm font-medium text-accent">
+                {wedding.gifts.holder}
+              </p>
+            </div>
+          )}
+
           <div className="rounded-xl bg-[#f7f4f6] p-4">
             <p className="font-sans text-[10px] tracking-[0.2em] text-muted uppercase">
               Alias

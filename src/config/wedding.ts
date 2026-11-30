@@ -65,9 +65,10 @@ export const wedding = {
   gifts: {
     message:
       'Nuestro mejor regalo es que estés con nosotros en este día tan especial, pero si deseás hacernos un obsequio, aquí está nuestra cuenta.',
+    holder: 'Saracho Eliana del Rosario',
     alias: 'esaracho.nx',
-    cbu: '',
-    bank: 'Mercado Pago',
+    cbu: '4530000800013190287445',
+    bank: 'Naranja X',
   },
 
   playlist: {
