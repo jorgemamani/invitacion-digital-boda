@@ -64,17 +64,32 @@ export function Rsvp({ guestTitle, maxPersonas, hasGuest = false }: RsvpProps) {
     )
   }
 
-  const openWhatsApp = () => {
+  /** Al enviar: si no asiste, no mandamos los opcionales. */
+  const guestsForSubmit = () =>
+    guests.map((g) =>
+      g.asiste === 'si'
+        ? g
+        : {
+            ...g,
+            dieta: '',
+            trago: '',
+            cancion: '',
+            wpp: '',
+            mensaje: '',
+          },
+    )
+
+  const openWhatsApp = (list: GuestForm[]) => {
     const lines = [
       `Confirmación de asistencia`,
       `Invitación: ${guestTitle}`,
       `Personas: ${count} / cupo ${maxPersonas}`,
       '',
-      ...guests.map((g, i) => {
+      ...list.map((g, i) => {
         return [
           `Invitado ${i + 1}: ${g.nombre} ${g.apellido}`,
           `Asiste: ${g.asiste === 'si' ? 'Sí' : g.asiste === 'no' ? 'No' : '-'}`,
-          `Dieta: ${g.dieta}`,
+          g.asiste === 'si' && g.dieta ? `Dieta: ${g.dieta}` : null,
           g.trago ? `Trago preferido: ${g.trago}` : null,
           g.cancion ? `Canción que no puede faltar: ${g.cancion}` : null,
           g.wpp ? `WhatsApp: ${g.wpp}` : null,
@@ -102,18 +117,18 @@ export function Rsvp({ guestTitle, maxPersonas, hasGuest = false }: RsvpProps) {
       return
     }
 
+    const cleaned = guestsForSubmit()
     const payload = {
       invitation: guestTitle,
       maxPersonas,
       count,
-      guests,
+      guests: cleaned,
     }
 
     const sheetsUrl = wedding.rsvp.sheetsUrl.trim()
 
     if (!sheetsUrl) {
-      // Sin Sheets configurado: fallback a WhatsApp
-      openWhatsApp()
+      openWhatsApp(cleaned)
       setSent(true)
       return
     }
@@ -129,7 +144,7 @@ export function Rsvp({ guestTitle, maxPersonas, hasGuest = false }: RsvpProps) {
         body: JSON.stringify(payload),
       })
 
-      if (wedding.rsvp.alsoWhatsApp) openWhatsApp()
+      if (wedding.rsvp.alsoWhatsApp) openWhatsApp(cleaned)
       setSent(true)
     } catch {
       setError('No se pudo guardar. Intentá de nuevo en unos segundos.')
@@ -228,61 +243,77 @@ export function Rsvp({ guestTitle, maxPersonas, hasGuest = false }: RsvpProps) {
                   </button>
                 </div>
 
-                <label className="block font-sans text-[11px] tracking-[0.14em] uppercase">
-                  ¿Algún requerimiento en la alimentación? *
-                  <select
-                    required
-                    value={g.dieta}
-                    onChange={(e) => updateGuest(i, { dieta: e.target.value })}
-                    className="mt-2 w-full appearance-none rounded-md border border-white/40 bg-accent px-3 py-3 font-sans text-sm text-white outline-none"
-                  >
-                    {wedding.rsvp.dietaryOptions.map((opt) => (
-                      <option key={opt} value={opt} className="text-black">
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                {g.asiste === 'si' && (
+                  <div className="space-y-4 rounded-xl border border-white/20 bg-white/10 p-4">
+                    <p className="font-sans text-[10px] leading-relaxed tracking-[0.08em] text-white/75 uppercase">
+                      Los siguientes datos son opcionales, pero nos ayudan a
+                      organizar mejor el día
+                    </p>
 
-                <label className="block font-sans text-[11px] tracking-[0.14em] uppercase">
-                  ¿Cuál es tu trago preferido?
-                  <input
-                    value={g.trago}
-                    onChange={(e) => updateGuest(i, { trago: e.target.value })}
-                    placeholder="Ej. Fernet, vino, gaseosa..."
-                    className="mt-1 w-full border-0 border-b border-white/50 bg-transparent py-2 outline-none placeholder:text-white/40"
-                  />
-                </label>
+                    <label className="block font-sans text-[11px] tracking-[0.14em] uppercase">
+                      ¿Algún requerimiento en la alimentación?
+                      <select
+                        value={g.dieta}
+                        onChange={(e) =>
+                          updateGuest(i, { dieta: e.target.value })
+                        }
+                        className="mt-2 w-full appearance-none rounded-md border border-white/40 bg-accent px-3 py-3 font-sans text-sm text-white outline-none"
+                      >
+                        {wedding.rsvp.dietaryOptions.map((opt) => (
+                          <option key={opt} value={opt} className="text-black">
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
 
-                <label className="block font-sans text-[11px] tracking-[0.14em] uppercase">
-                  La canción que no puede faltar
-                  <input
-                    value={g.cancion}
-                    onChange={(e) => updateGuest(i, { cancion: e.target.value })}
-                    placeholder="Canción y artista"
-                    className="mt-1 w-full border-0 border-b border-white/50 bg-transparent py-2 outline-none placeholder:text-white/40"
-                  />
-                </label>
+                    <label className="block font-sans text-[11px] tracking-[0.14em] uppercase">
+                      ¿Cuál es tu trago preferido?
+                      <input
+                        value={g.trago}
+                        onChange={(e) =>
+                          updateGuest(i, { trago: e.target.value })
+                        }
+                        placeholder="Ej. Fernet, vino, gaseosa..."
+                        className="mt-1 w-full border-0 border-b border-white/50 bg-transparent py-2 outline-none placeholder:text-white/40"
+                      />
+                    </label>
 
-                <label className="block font-sans text-[11px] tracking-[0.14em] uppercase">
-                  WhatsApp de contacto
-                  <input
-                    type="tel"
-                    value={g.wpp}
-                    onChange={(e) => updateGuest(i, { wpp: e.target.value })}
-                    placeholder="Ej. 387 123 4567"
-                    className="mt-1 w-full border-0 border-b border-white/50 bg-transparent py-2 outline-none placeholder:text-white/40"
-                  />
-                </label>
+                    <label className="block font-sans text-[11px] tracking-[0.14em] uppercase">
+                      La canción que no puede faltar
+                      <input
+                        value={g.cancion}
+                        onChange={(e) =>
+                          updateGuest(i, { cancion: e.target.value })
+                        }
+                        placeholder="Canción y artista"
+                        className="mt-1 w-full border-0 border-b border-white/50 bg-transparent py-2 outline-none placeholder:text-white/40"
+                      />
+                    </label>
 
-                <label className="block font-sans text-[11px] tracking-[0.14em] uppercase">
-                  Comentá tus buenos deseos
-                  <input
-                    value={g.mensaje}
-                    onChange={(e) => updateGuest(i, { mensaje: e.target.value })}
-                    className="mt-1 w-full border-0 border-b border-white/50 bg-transparent py-2 outline-none"
-                  />
-                </label>
+                    <label className="block font-sans text-[11px] tracking-[0.14em] uppercase">
+                      WhatsApp de contacto
+                      <input
+                        type="tel"
+                        value={g.wpp}
+                        onChange={(e) => updateGuest(i, { wpp: e.target.value })}
+                        placeholder="Ej. 387 123 4567"
+                        className="mt-1 w-full border-0 border-b border-white/50 bg-transparent py-2 outline-none placeholder:text-white/40"
+                      />
+                    </label>
+
+                    <label className="block font-sans text-[11px] tracking-[0.14em] uppercase">
+                      Comentá tus buenos deseos
+                      <input
+                        value={g.mensaje}
+                        onChange={(e) =>
+                          updateGuest(i, { mensaje: e.target.value })
+                        }
+                        className="mt-1 w-full border-0 border-b border-white/50 bg-transparent py-2 outline-none"
+                      />
+                    </label>
+                  </div>
+                )}
               </div>
             ))}
           </div>
