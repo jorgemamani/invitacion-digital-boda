@@ -79,7 +79,7 @@ export const wedding = {
 
   album: {
     enabled: true,
-    url: 'https://photos.app.goo.gl/ejemplo',
+    url: 'https://drive.google.com/drive/folders/1pAqJKonqskdq0SRqgAK042q2p9QYzTz_?usp=drive_link',
   },
 
   rsvp: {
@@ -122,8 +122,8 @@ export const wedding = {
     closing: `${import.meta.env.BASE_URL}images/image7.jpg`,
   },
 
-  /** Música de fondo en /public/audio/ (reemplazá por tu .mp3) */
-  audio: `${import.meta.env.BASE_URL}audio/song.wav`,
+  /** Música de fondo en /public/audio/ */
+  audio: `${import.meta.env.BASE_URL}audio/song.mp3`,
 
   theme: {
     accent: '#A58DA0',
