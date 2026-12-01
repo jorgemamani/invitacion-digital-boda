@@ -62,6 +62,7 @@ export default function App() {
             <Rsvp
               guestTitle={hasGuest ? title : 'Invitado'}
               maxPersonas={personas}
+              hasGuest={hasGuest}
             />
             <Closing />
           </motion.main>

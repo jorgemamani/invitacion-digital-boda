@@ -5,6 +5,8 @@ import { wedding } from '../../config/wedding'
 type RsvpProps = {
   guestTitle: string
   maxPersonas: number
+  /** Si viene de la URL, el selector arranca en maxPersonas */
+  hasGuest?: boolean
 }
 
 type GuestForm = {
@@ -29,14 +31,20 @@ const emptyGuest = (): GuestForm => ({
   mensaje: '',
 })
 
-export function Rsvp({ guestTitle, maxPersonas }: RsvpProps) {
+export function Rsvp({ guestTitle, maxPersonas, hasGuest = false }: RsvpProps) {
   const options = useMemo(
     () => Array.from({ length: maxPersonas }, (_, i) => i + 1),
     [maxPersonas],
   )
 
-  const [count, setCount] = useState(Math.min(1, maxPersonas))
-  const [guests, setGuests] = useState<GuestForm[]>([emptyGuest()])
+  // Invitación personalizada: preselecciona el cupo de la URL (ej. 20).
+  // Sin personalizar: arranca en 1 (el máx. del selector puede ser 10 o el de la URL).
+  const initialCount = hasGuest ? maxPersonas : 1
+
+  const [count, setCount] = useState(initialCount)
+  const [guests, setGuests] = useState<GuestForm[]>(() =>
+    Array.from({ length: initialCount }, () => emptyGuest()),
+  )
   const [sent, setSent] = useState(false)
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
