@@ -23,7 +23,7 @@ export function Playlist() {
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.35 }}
+        viewport={{ once: true, amount: 'some' }}
       >
         <Disc3 className="mx-auto mb-4" size={40} strokeWidth={1.2} />
         <h2 className="font-sans text-sm tracking-[0.28em] uppercase">

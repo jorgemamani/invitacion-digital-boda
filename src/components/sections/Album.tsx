@@ -10,7 +10,7 @@ export function Album() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.4 }}
+        viewport={{ once: true, amount: 'some' }}
       >
         <Camera className="mx-auto mb-4 text-accent" size={36} strokeWidth={1.25} />
         <h2 className="font-sans text-sm tracking-[0.25em] text-muted uppercase">

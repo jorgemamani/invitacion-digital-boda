@@ -142,9 +142,9 @@ export function Rsvp({ guestTitle, maxPersonas, hasGuest = false }: RsvpProps) {
     <section className="bg-accent px-5 py-16 text-white">
       <motion.div
         className="mx-auto max-w-md"
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
+        viewport={{ once: true, amount: 'some', margin: '0px 0px -40px 0px' }}
       >
         <h2 className="text-center font-sans text-sm tracking-[0.28em] uppercase">
           Confirmá tu asistencia
@@ -159,14 +159,14 @@ export function Rsvp({ guestTitle, maxPersonas, hasGuest = false }: RsvpProps) {
 
         <form
           onSubmit={submit}
-          className="mt-8 rounded-2xl border border-white/25 bg-white/10 p-5 backdrop-blur-sm"
+          className="mt-8 rounded-2xl border border-white/25 bg-white/15 p-5"
         >
           <label className="block font-sans text-[11px] tracking-[0.18em] uppercase">
             Número de personas a confirmar
             <select
               value={count}
               onChange={(e) => updateCount(Number(e.target.value))}
-              className="mt-2 w-full rounded-md border border-white/30 bg-white/15 px-3 py-3 font-sans text-sm outline-none"
+              className="mt-2 w-full appearance-none rounded-md border border-white/40 bg-accent px-3 py-3 font-sans text-sm text-white outline-none"
             >
               {options.map((n) => (
                 <option key={n} value={n} className="text-black">
@@ -234,7 +234,7 @@ export function Rsvp({ guestTitle, maxPersonas, hasGuest = false }: RsvpProps) {
                     required
                     value={g.dieta}
                     onChange={(e) => updateGuest(i, { dieta: e.target.value })}
-                    className="mt-2 w-full rounded-md border border-white/30 bg-white/15 px-3 py-3 font-sans text-sm outline-none"
+                    className="mt-2 w-full appearance-none rounded-md border border-white/40 bg-accent px-3 py-3 font-sans text-sm text-white outline-none"
                   >
                     {wedding.rsvp.dietaryOptions.map((opt) => (
                       <option key={opt} value={opt} className="text-black">

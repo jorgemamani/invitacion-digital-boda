@@ -14,7 +14,7 @@ export function DressCode() {
         className="px-6 py-14 text-center"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.4 }}
+        viewport={{ once: true, amount: 'some' }}
       >
         <Gem className="mx-auto mb-4 text-accent" size={34} strokeWidth={1.2} />
         <p className="font-sans text-xs tracking-[0.3em] text-muted uppercase">

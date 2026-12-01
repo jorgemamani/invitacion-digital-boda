@@ -23,7 +23,7 @@ export function Gifts() {
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.35 }}
+        viewport={{ once: true, amount: 'some' }}
       >
         <Gift className="mx-auto mb-4" size={36} strokeWidth={1.3} />
         <h2 className="font-sans text-sm tracking-[0.28em] uppercase">Regalos</h2>

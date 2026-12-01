@@ -72,7 +72,8 @@ textarea {
   max-width: var(--phone-max);
   min-height: 100dvh;
   background: #fff;
-  overflow: hidden;
+  /* visible en mobile: overflow hidden + IO rompe animaciones en iOS */
+  overflow: visible;
 }
 
 /* En pantallas más anchas: tarjeta flotante centrada */
