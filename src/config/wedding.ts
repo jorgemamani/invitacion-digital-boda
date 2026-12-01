@@ -101,6 +101,15 @@ export const wedding = {
     whatsapp: 'https://wa.me/5491112345678',
   },
 
+  /** Crédito discreto al final de la invitación */
+  credit: {
+    enabled: true,
+    company: 'JLM Global Software',
+    label: 'Invitación digital',
+    whatsapp: 'https://wa.me/5493874596055',
+    linkedin: 'https://www.linkedin.com/in/jorgemamani297/',
+  },
+
   /**
    * Imágenes en /public/images/
    * Reemplazá image1.jpg, image2.jpg, etc. por las fotos reales.
