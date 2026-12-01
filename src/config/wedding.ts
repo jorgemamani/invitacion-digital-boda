@@ -83,7 +83,16 @@ export const wedding = {
   },
 
   rsvp: {
-    /** WhatsApp al que se envía la confirmación (solo números, con código de país) */
+    /**
+     * URL de la Web App de Apps Script (termina en /exec).
+     * Guía: docs/google-sheets-rsvp.md
+     * Dejá vacío hasta publicar el script.
+     */
+    sheetsUrl:
+      'https://script.google.com/macros/s/AKfycbytSWONaHRjSvJhHmfKKlXqqIGG_UeRXttQ0tVQXD5uQxCzKplMVOgTwfCTVIlMxeE/exec',
+    /** Si true, además abre WhatsApp con el resumen */
+    alsoWhatsApp: false,
+    /** WhatsApp al que se envía (solo números, con código de país) */
     whatsapp: '5491112345678',
     dietaryOptions: [
       'Ninguno',

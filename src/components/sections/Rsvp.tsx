@@ -38,6 +38,8 @@ export function Rsvp({ guestTitle, maxPersonas }: RsvpProps) {
   const [count, setCount] = useState(Math.min(1, maxPersonas))
   const [guests, setGuests] = useState<GuestForm[]>([emptyGuest()])
   const [sent, setSent] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState('')
 
   const updateCount = (n: number) => {
     setCount(n)
@@ -54,8 +56,7 @@ export function Rsvp({ guestTitle, maxPersonas }: RsvpProps) {
     )
   }
 
-  const submit = (e: FormEvent) => {
-    e.preventDefault()
+  const openWhatsApp = () => {
     const lines = [
       `Confirmación de asistencia`,
       `Invitación: ${guestTitle}`,
@@ -82,7 +83,51 @@ export function Rsvp({ guestTitle, maxPersonas }: RsvpProps) {
       '_blank',
       'noopener,noreferrer',
     )
-    setSent(true)
+  }
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault()
+    setError('')
+
+    if (guests.some((g) => !g.asiste)) {
+      setError('Indicá si cada invitado confirma o no puede asistir.')
+      return
+    }
+
+    const payload = {
+      invitation: guestTitle,
+      maxPersonas,
+      count,
+      guests,
+    }
+
+    const sheetsUrl = wedding.rsvp.sheetsUrl.trim()
+
+    if (!sheetsUrl) {
+      // Sin Sheets configurado: fallback a WhatsApp
+      openWhatsApp()
+      setSent(true)
+      return
+    }
+
+    setSending(true)
+    try {
+      // Apps Script a veces no responde CORS en POST “normal”;
+      // text/plain evita preflight y el script igual parsea el JSON.
+      await fetch(sheetsUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+      })
+
+      if (wedding.rsvp.alsoWhatsApp) openWhatsApp()
+      setSent(true)
+    } catch {
+      setError('No se pudo guardar. Intentá de nuevo en unos segundos.')
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
@@ -236,13 +281,17 @@ export function Rsvp({ guestTitle, maxPersonas }: RsvpProps) {
 
           <button
             type="submit"
-            className="mt-8 w-full rounded-sm bg-white/20 px-4 py-3.5 font-sans text-xs tracking-[0.22em] uppercase transition hover:bg-white hover:text-accent"
+            disabled={sending}
+            className="mt-8 w-full rounded-sm bg-white/20 px-4 py-3.5 font-sans text-xs tracking-[0.22em] uppercase transition hover:bg-white hover:text-accent disabled:opacity-60"
           >
-            Enviar confirmación
+            {sending ? 'Enviando...' : 'Enviar confirmación'}
           </button>
+          {error && (
+            <p className="mt-3 text-center font-sans text-xs text-red-200">{error}</p>
+          )}
           {sent && (
             <p className="mt-3 text-center font-sans text-xs text-white/85">
-              Se abrirá WhatsApp con tu confirmación.
+              ¡Gracias! Tu confirmación fue registrada.
             </p>
           )}
         </form>
