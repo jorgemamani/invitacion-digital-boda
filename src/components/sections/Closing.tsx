@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion'
-import { Instagram } from 'lucide-react'
 import { wedding } from '../../config/wedding'
 
 export function Closing() {
@@ -23,26 +22,6 @@ export function Closing() {
             <p className="mx-auto mt-4 max-w-xs font-sans text-xs leading-relaxed tracking-[0.08em] uppercase">
               {wedding.quote}
             </p>
-            <div className="mt-8 flex items-center justify-center gap-4">
-              <a
-                href={wedding.social.instagram}
-                target="_blank"
-                rel="noreferrer"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/50 transition hover:bg-white hover:text-accent"
-                aria-label="Instagram"
-              >
-                <Instagram size={18} />
-              </a>
-              <a
-                href={wedding.social.whatsapp}
-                target="_blank"
-                rel="noreferrer"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/50 font-sans text-xs font-semibold transition hover:bg-white hover:text-accent"
-                aria-label="WhatsApp"
-              >
-                WA
-              </a>
-            </div>
           </motion.div>
         </div>
       </section>
